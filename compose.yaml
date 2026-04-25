@@ -1,0 +1,20 @@
+services:
+  nginx:
+    image: nginx:latest
+    ports:
+      - "8080:80"   # 🔥 corregido
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - web
+    cpus: 1.0        # 🔥 escalamiento vertical
+    mem_limit: 512m  # 🔥 escalamiento vertical
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: node src/server.js
